@@ -31,9 +31,6 @@ const researchProjects = allProjects.filter((p) => p.status === "active-research
           {shippedProjects.map((project, index) => (
             <ProjectCard
               {...project}
-              description={project.slug === "neuron"
-                ? project.description + " The colour picker previews palette suggestions from Luma-T, a small model I trained."
-                : project.description}
               loading={getLoadingPriority(index)}
               index={index}
             />

@@ -9,7 +9,7 @@ const CTA_LABEL = "Download for Windows";
 const seo = {
   title: "Neuron / more than a Synapse replacement",
   description:
-    "How Neuron replaces Synapse on my Razer setup, with reactive lighting, profiles, remapping, Python macros and gestures. Windows beta, device support and manual help.",
+    "How Neuron replaces Razer Synapse: reactive RGB lighting, Luma-T palette editing, profiles, remapping, Python macros and gestures. Windows beta.",
   image: "/images/neuron-lighting-preview.png",
 };
 ---
@@ -114,6 +114,7 @@ const seo = {
           <div style="font-size:10px;letter-spacing:.25em;color:rgba(57,255,106,.7);margin-bottom:18px;">03 / LIGHTING</div>
           <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(24px,3.4vw,32px);line-height:1.2;color:#eef3ec;margin:0 0 22px;text-wrap:balance;">lighting that means something.</h2>
           <p style="font-size:15px;line-height:1.8;color:rgba(220,228,218,.75);margin:0 0 22px;">Neuron invokes the firmware's static, breathing, spectrum, wave, reactive, and starlight effects by their native IDs. Its own theme engine sits above them. An effect is two halves that compose, a <em style="font-style: normal; color: rgb(217, 255, 228);">pattern</em> that decides where light lands and how bright, and a <em style="font-style: normal; color: rgb(217, 255, 228);">spectrum</em> that decides what colour and when. Since a frame is just data, a live readout (battery, cpu, your mic peak) drops in as its own layer over a running effect, and painting the fire sim with an ocean gradient gives you cold fire with zero code. Changes apply live.</p>
+          <p id="luma-t" style="font-size:15px;line-height:1.8;color:rgba(220,228,218,.75);margin:0 0 22px;scroll-margin-top:80px;">The colour picker has its own collaborator, <a class="neuron-help-link" href="https://huggingface.co/woflo/Luma-T">Luma-T</a>, a generative colour palette model I trained for Neuron. Its set transformer palette core reads the whole palette and suggests colours as you edit. Hover to preview an idea on your gear, click to keep it, or leave things as they are. It runs on your CPU, without an internet connection, and learns your taste locally.</p>
           <p style="font-size:13.5px;line-height:1.7;color:rgba(198,214,198,.5);margin:0 0 18px;">Three I built for the fun of it, so you can see what the engine gives you past the stock set:</p>
           <div style="display:grid;gap:0;border-top:1px solid rgba(198,214,198,.1);">
             <div style="display:grid;grid-template-columns:120px 1fr;gap:16px;padding:16px 4px;border-bottom:1px solid rgba(198,214,198,.1);align-items:baseline;">

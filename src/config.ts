@@ -203,7 +203,7 @@ export const projectsPageContent: ProjectPageContent = {
     {
       title: "Neuron",
       description:
-        "My Rust alternative to Razer Synapse for Windows, with reactive lighting, button remapping, and macros. I use it daily on my Naga V2 Pro and BlackWidow Chroma V2. No account or cloud.",
+        "My Rust alternative to Razer Synapse for Windows, with reactive lighting, button remapping, and macros. I use it daily on my Naga V2 Pro and BlackWidow Chroma V2. No account or cloud. The colour picker previews palette suggestions from Luma-T, a small generative colour model I trained.",
       image: "/images/neuron-portfolio-color.webp",
       month: "July",
       year: "2026",
