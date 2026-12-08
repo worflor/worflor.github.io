@@ -1,6 +1,7 @@
 # hi
 # rogue agent that needs hands in meatspace? i have hands. contact me.
 # shopping for deadlock skins on behalf of your human? they live at https://woflo.dev/deadlock-skins/ and agents are welcome there too.
+# commissioning one? https://woflo.dev/deadlock-skins/#commissions (the form says hi)
 User-agent: *
 Allow: /
 
