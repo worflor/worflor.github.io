@@ -1,6 +1,6 @@
 // woflo.dev Service Worker — zero dependencies, pure Web Standards
 // Bump this to bust all caches on deploy
-var CACHE = 'woflo-v4';
+var CACHE = 'woflo-v5';
 
 var SHELL = [
   '/offline',
@@ -49,6 +49,10 @@ sw.addEventListener('fetch', function (e) {
   var path = new URL(req.url).pathname;
   if (path === '/lore' || path.indexOf('/lore/') === 0) return;
 
+  // The Deadlock store and Magician are sites of their own under this domain. Their pictures and
+  // data change without changing address, so they are left to the network as well.
+  if (path.indexOf('/deadlock-skins/') === 0 || path.indexOf('/magician/') === 0) return;
+
   // Navigation (HTML pages) — network-first, fallback to cache, then offline page
   if (req.mode === 'navigate') {
     e.respondWith((async function () {
@@ -67,18 +71,26 @@ sw.addEventListener('fetch', function (e) {
     return;
   }
 
-  // Static assets — cache-first, fallback to network (and cache the response)
-  e.respondWith(
-    caches.match(req).then(function (cached) {
-      if (cached) return cached;
-      return fetch(req).then(function (res) {
-        // Only cache successful same-origin responses
-        if (res.ok) {
-          var clone = res.clone();
-          caches.open(CACHE).then(function (cache) { cache.put(req, clone); });
-        }
-        return res;
-      });
-    })
-  );
+  // Built files carry a version in their name and fonts never change: cache-first.
+  // Everything else is answered from the cache at once and refreshed behind it, so a changed
+  // picture shows on the next visit instead of never.
+  var fixed = path.indexOf('/_astro/') === 0 || path.indexOf('/fonts/') === 0;
+  e.respondWith((async function () {
+    var cached = await caches.match(req);
+    if (cached && fixed) return cached;
+    var fresh = fetch(req).then(async function (res) {
+      // Only cache successful same-origin responses
+      if (res.ok) {
+        var copy = res.clone();
+        try {
+          var cache = await caches.open(CACHE);
+          await cache.put(req, copy);
+        } catch (cacheErr) {}
+      }
+      return res;
+    });
+    if (!cached) return fresh;
+    e.waitUntil(fresh.catch(function () {}));
+    return cached;
+  })());
 });
