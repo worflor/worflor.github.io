@@ -213,6 +213,17 @@ export const projectsPageContent: ProjectPageContent = {
       trackRelease: true,
     },
     {
+      title: "Magician",
+      description: "A Rust toolchain for building, checking and maintaining Deadlock mods. It tests them against the game, checks what changed after a patch, and plans and films shots. I use it to make and maintain my own skins.",
+      image: "/images/magician-portfolio.jpg",
+      month: "November",
+      year: "2026",
+      url: "/magician/",
+      slug: "magician",
+      github: "worflor/magician",
+      trackRelease: true,
+    },
+    {
       title: "all you mean to me",
       description: "A short, wordless museum game. You’re a wet brushstroke that can step into paintings and hold parts of them still. Play in your browser on itch.io.",
       image: "/images/all-you-mean-to-me.webp",
