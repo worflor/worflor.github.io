@@ -34,26 +34,34 @@ const labelsJson = JSON.stringify(labels).replace(/</g, "\\u003c");
     </div>
 
     <form
+      id="portfolio-contact-form"
       method="POST"
       class="flex flex-col gap-[var(--space-md)]"
       data-astro-reload
     >
-      <!-- Honeypot fields -->
+      <!-- Neutral names avoid common contact/autofill field heuristics.
+           _honey is also recognized by FormSubmit on the receiving end. -->
       <input
         type="text"
-        name="website"
-        autocomplete="off"
+        name="_honey"
+        autocomplete="new-password"
         tabindex="-1"
         class="form-field-helper"
         aria-hidden="true"
+        data-lpignore="true"
+        data-1p-ignore="true"
+        data-bwignore="true"
       />
       <input
         type="text"
-        name="phone"
-        autocomplete="off"
+        name="__h_ref"
+        autocomplete="new-password"
         tabindex="-1"
         class="form-field-helper"
         aria-hidden="true"
+        data-lpignore="true"
+        data-1p-ignore="true"
+        data-bwignore="true"
       />
 
       <!-- Disable captcha for minimal friction -->
@@ -185,10 +193,6 @@ const labelsJson = JSON.stringify(labels).replace(/</g, "\\u003c");
         // reply, so the cursor goes to the gap rather than back to the answer.
         var emailEl = document.getElementById("email");
         if (emailEl instanceof HTMLInputElement) emailEl.focus();
-        // this visitor demonstrably typed a sentence on the previous page. the
-        // spam gate below counts interaction from page load, and without this
-        // it would silently swallow their first send.
-        document.documentElement.dataset.briefCarried = "";
       }
       history.replaceState({}, "", location.pathname);
     }
@@ -197,53 +201,58 @@ const labelsJson = JSON.stringify(labels).replace(/</g, "\\u003c");
 </script>
 
 <script>
-  // Anti-spam
-  const MIN_TIME_MS = 5000;
-  const loadTime = Date.now();
-  // arriving with a brief already means a sentence was typed and a button was
-  // pressed on the page before this one. the gate is meant to catch a bot that
-  // posts on load, not to make a human retype their own words.
-  const carriedBrief = "briefCarried" in document.documentElement.dataset;
-  let interacted = carriedBrief;
-  const ctrl = new AbortController();
+  const initialized = new WeakSet<HTMLFormElement>();
+  const submitting = new WeakSet<HTMLFormElement>();
 
-  const onInteract = () => {
-    interacted = true;
-    ctrl.abort();
-  };
-  ["mousemove", "keydown", "touchstart", "click"].forEach((e) =>
-    document.addEventListener(e, onInteract, { signal: ctrl.signal }),
-  );
-
-  const form = document.querySelector("form");
-  if (form instanceof HTMLFormElement) {
+  function initContactForm() {
+    const form = document.getElementById("portfolio-contact-form");
+    if (!(form instanceof HTMLFormElement) || initialized.has(form)) return;
+    initialized.add(form);
     form.action = "https://formsubmit.co/841f620dfbfbfdae899508762dca523e";
 
+    // Do not infer abuse from how quickly a message is written, how it was
+    // entered, or whether an agent is helping. Legitimate visitors can paste
+    // a complete message, use assistive technology, or arrive with a brief.
     form.addEventListener("submit", (e) => {
-      const hp1 = document.querySelector('input[name="website"]');
-      const hp2 = document.querySelector('input[name="phone"]');
-      const hp1Value = hp1 instanceof HTMLInputElement ? hp1.value : "";
-      const hp2Value = hp2 instanceof HTMLInputElement ? hp2.value : "";
-      const elapsed = Date.now() - loadTime;
-
-      // Block spam
-      if (
-        hp1Value ||
-        hp2Value ||
-        (elapsed < MIN_TIME_MS && !carriedBrief) ||
-        !interacted ||
-        navigator.webdriver
-      ) {
+      if (submitting.has(form)) {
         e.preventDefault();
         return;
       }
 
-      // Remove honeypots before submit
-      document
-        .querySelectorAll('input[name="website"], input[name="phone"]')
-        .forEach((el) => el.remove());
+      const providerTrap = form.elements.namedItem("_honey");
+      const localTrap = form.elements.namedItem("__h_ref");
+      const trapped =
+        (providerTrap instanceof HTMLInputElement && providerTrap.value.trim() !== "") ||
+        (localTrap instanceof HTMLInputElement && localTrap.value.trim() !== "");
+
+      if (trapped) {
+        e.preventDefault();
+        submitting.add(form);
+        // Share the existing receipt without posting the trapped message.
+        location.assign("/contact?sent");
+        return;
+      }
+
+      // A whitespace-only provider trap is not a hit; send it empty.
+      if (providerTrap instanceof HTMLInputElement) providerTrap.value = "";
+      submitting.add(form);
+      // Let the native FormSubmit POST proceed, including its own _honey.
+    });
+
+    // Keep the local-only trap out of the delivered correspondence.
+    form.addEventListener("formdata", (e) => {
+      e.formData.delete("__h_ref");
     });
   }
+
+  // Astro's ClientRouter may replace the form without rerunning this module.
+  initContactForm();
+  document.addEventListener("astro:page-load", initContactForm);
+  window.addEventListener("pageshow", (e) => {
+    if (!e.persisted) return;
+    const form = document.getElementById("portfolio-contact-form");
+    if (form instanceof HTMLFormElement) submitting.delete(form);
+  });
 </script>
 
 <style>
