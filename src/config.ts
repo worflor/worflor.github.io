@@ -64,12 +64,12 @@ export const homePageContent: HomePageContent = {
   seo: {
     title: "woflo",
     description:
-      "Michael Bickford makes software, games, and Minecraft projects, and tinkers with math in his spare time.",
+      "Michael Bickford makes games, technical art and creative tools, and explores mathematics and machine learning.",
     image: identity.logo,
   },
-  role: "Software developer & game maker",
+  role: "Technical research artist & game programmer",
   description:
-    "I make software, games, and the occasional Minecraft datapack. I do research in my spare time, usually because a small question refused to stay small.",
+    "I make games and cosmetics, build tools for creative work, and do research in my spare time, usually because a small question refused to stay small.",
   socialLinks: socialLinks.filter(link => link.title !== "LinkedIn"),
   links: [
     {
@@ -88,13 +88,13 @@ export const aboutPageContent: AboutPageContent = {
   seo: {
     title: "About | woflo",
     description:
-      "About Michael Bickford, a Canadian software developer and game maker.",
+      "About Michael Bickford, a Canadian technical research artist and game programmer.",
     image: identity.logo,
   },
   subtitle: "hey, let's get to know each other.",
   about: {
     description: `
-I'm Michael, a software developer and game maker from Canada. I came to game development through theatre and teaching, then wandered into modding, developer tools, and math.
+I'm Michael, a technical research artist and game programmer from Canada. I came to game development through theatre and teaching, then wandered into modding, developer tools, and math.
 <br/><br/>
 I like making small things feel right: a brushstroke that moves like it's thinking, or a Minecraft card that feels like something you could actually pick up.`,
     images: [
@@ -203,7 +203,7 @@ export const projectsPageContent: ProjectPageContent = {
     {
       title: "Neuron",
       description:
-        "My Rust alternative to Razer Synapse for Windows, with reactive lighting, button remapping, and macros. I use it daily on my Naga V2 Pro and BlackWidow Chroma V2. No account or cloud. The colour picker previews palette suggestions from Luma-T, a small generative colour model I trained.",
+        "My Rust desktop utility for lighting, device settings, button remapping and macros. It started as a Razer Synapse replacement; it now handles gamepad input and experiments with other hardware protocols. No account or cloud. Its colour picker previews suggestions from Luma-T, a small generative colour collaboration model I trained.",
       image: "/images/neuron-portfolio-color.webp",
       month: "July",
       year: "2026",
@@ -214,7 +214,7 @@ export const projectsPageContent: ProjectPageContent = {
     },
     {
       title: "Magician",
-      description: "A Rust toolchain for building, checking and maintaining Deadlock mods. It tests them against the game, checks what changed after a patch, and plans and films shots. I use it to make and maintain my own skins.",
+      description: "A Rust toolchain for building, checking and maintaining Deadlock mods. It tests them against the game and checks what changed after a patch. Its camera tools predict blocked shots and find better angles; Cue-T lets a director steer live action. I use it for my own cosmetics.",
       image: "/images/magician-portfolio.jpg",
       month: "November",
       year: "2026",
